@@ -52,42 +52,34 @@ permalink: /vocal-remover-extension/welcome/
       toolbarInstructions.hidden = !isOnToolbar;
     }
 
-    function assumePinnedFromBrowser() {
-      // Chromium enabled default pinning in M157. Browsers and profiles can override it.
-      const defaultPinningMilestone = 157;
-      const browser = navigator.userAgentData;
-      const agent = navigator.userAgent;
-      if (browser?.mobile || browser?.platform === 'Android' || /\b(?:Android|Mobile)\b/.test(agent)) return false;
-
-      const chromium = browser?.brands.find(({ brand }) => brand === 'Chromium') ??
-        browser?.brands.find(({ brand }) => brand === 'Google Chrome');
-      const version = chromium?.version ?? agent.match(/\b(?:HeadlessChrome|Chrome|Chromium)\/(\d+)/)?.[1];
-      return Number(version) >= defaultPinningMilestone;
-    }
-
-    const fragment = location.hash;
-    const hasPinState = fragment === '#pinned' || fragment === '#unpinned';
-    showPinState(hasPinState ? fragment === '#pinned' : assumePinnedFromBrowser());
+    showPinState(false);
 
     const runtime = window.chrome?.runtime;
     if (!runtime?.sendMessage) return;
 
-    const sandbox = new URLSearchParams(location.search).get('sandbox') === '1';
-    const extensionId = sandbox ? 'plboejjnjfcjcpfdbjgolojnbnbkjbhp' : 'bcbfalkgcdnejkdjacfpgcoanadljgoe';
+    const extensionIds = [
+      'bcbfalkgcdnejkdjacfpgcoanadljgoe',
+      'plboejjnjfcjcpfdbjgolojnbnbkjbhp',
+    ];
 
     let timer;
     let checking = false;
-    function checkPinState() {
+    async function checkPinState() {
       if (document.hidden || checking) return;
 
       checking = true;
-      runtime.sendMessage(extensionId, { action: 'getPinState' }, (response) => {
-        checking = false;
-        if (runtime.lastError || typeof response?.isOnToolbar !== 'boolean') return;
+      const responses = await Promise.allSettled(extensionIds.map(async (extensionId) =>
+        runtime.sendMessage(extensionId, { action: 'getPinState' })
+      ));
+      checking = false;
 
-        showPinState(response.isOnToolbar);
-        if (!response.isOnToolbar && !document.hidden) timer = setTimeout(checkPinState, 1000);
-      });
+      const pinStates = responses
+        .filter(({ status }) => status === 'fulfilled')
+        .map(({ value }) => value?.isOnToolbar)
+        .filter((isOnToolbar) => typeof isOnToolbar === 'boolean');
+
+      showPinState(pinStates.length > 0 && pinStates.every(Boolean));
+      if (pinStates.length > 0 && !document.hidden) timer = setTimeout(checkPinState, 1000);
     }
 
     document.addEventListener('visibilitychange', () => {
