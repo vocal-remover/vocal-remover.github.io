@@ -1,0 +1,101 @@
+---
+layout: null
+permalink: /vocal-remover-extension/welcome/
+---
+<html>
+<head>
+  <title>Vocal Remover: Welcome!</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href="{{ page.url | absolute_url }}" />
+  <link rel="icon" sizes="32x32" type="image/png" href="../../icons/32.png" />
+  <link rel="icon" sizes="16x16" type="image/png" href="../../icons/16.png" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16893753266"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'AW-16893753266');
+  </script>
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2368721863507160');
+    fbq('track', 'PageView');
+  </script>
+</head>
+<body class="bg-white dark:bg-gray-900">
+<section class="py-8 px-4 mx-auto max-w-screen-xl text-center lg:py-16 lg:px-12" aria-live="polite">
+  <div id="install-instructions">
+    <h1 class="mb-6 text-3xl text-gray-900 dark:text-white">Install Vocal Remover to remove vocals from songs as they play.</h1>
+    <a href="https://chromewebstore.google.com/detail/vocal-remover/bcbfalkgcdnejkdjacfpgcoanadljgoe?utm_source=vocal-remover-welcome" class="inline-block rounded-lg bg-blue-700 px-5 py-3 font-medium text-white hover:bg-blue-800 focus:ring-4 focus:ring-blue-300">Install from the Chrome Web Store</a>
+  </div>
+  <div id="pin-instructions" hidden>
+    <p class="text-3xl">Welcome to Vocal Remover! To begin using the extension, click the puzzle icon <span class="whitespace-nowrap">in the top-right corner,</span> and then pin the extension, as shown in the screenshot below:</p>
+    <img src="screenshot.png" class="mx-auto" alt="The pin button next to Vocal Remover in the Extensions menu" />
+    <p class="text-3xl">After pinning, go to YouTube or any other music website, click the extension icon, <span class="whitespace-nowrap">and turn the vocals off when needed!</span></p>
+  </div>
+  <p id="toolbar-instructions" class="text-3xl" hidden>Welcome to Vocal Remover! Go to YouTube or another music website, click the Vocal Remover icon in your toolbar, and turn the vocals off when needed!</p>
+</section>
+<script>
+  (() => {
+    if (!window.__extensionsEEVocalRemoverMediaCapturerInjected) return;
+
+    document.getElementById('install-instructions').hidden = true;
+    fbq('track', 'CompleteRegistration');
+
+    const pinInstructions = document.getElementById('pin-instructions');
+    const toolbarInstructions = document.getElementById('toolbar-instructions');
+
+    function showPinState(isOnToolbar) {
+      pinInstructions.hidden = isOnToolbar;
+      toolbarInstructions.hidden = !isOnToolbar;
+    }
+
+    function assumePinnedFromBrowser() {
+      // Chromium enabled default pinning in M157. Browsers and profiles can override it.
+      const defaultPinningMilestone = 157;
+      const browser = navigator.userAgentData;
+      const agent = navigator.userAgent;
+      if (browser?.mobile || browser?.platform === 'Android' || /\b(?:Android|Mobile)\b/.test(agent)) return false;
+
+      const chromium = browser?.brands.find(({ brand }) => brand === 'Chromium') ??
+        browser?.brands.find(({ brand }) => brand === 'Google Chrome');
+      const version = chromium?.version ?? agent.match(/\b(?:HeadlessChrome|Chrome|Chromium)\/(\d+)/)?.[1];
+      return Number(version) >= defaultPinningMilestone;
+    }
+
+    const fragment = location.hash;
+    const hasPinState = fragment === '#pinned' || fragment === '#unpinned';
+    showPinState(hasPinState ? fragment === '#pinned' : assumePinnedFromBrowser());
+
+    const runtime = window.chrome?.runtime;
+    if (!runtime?.sendMessage) return;
+
+    const sandbox = new URLSearchParams(location.search).get('sandbox') === '1';
+    const extensionId = sandbox ? 'plboejjnjfcjcpfdbjgolojnbnbkjbhp' : 'bcbfalkgcdnejkdjacfpgcoanadljgoe';
+
+    let timer;
+    let checking = false;
+    function checkPinState() {
+      if (document.hidden || checking) return;
+
+      checking = true;
+      runtime.sendMessage(extensionId, { action: 'getPinState' }, (response) => {
+        checking = false;
+        if (runtime.lastError || typeof response?.isOnToolbar !== 'boolean') return;
+
+        showPinState(response.isOnToolbar);
+        if (!response.isOnToolbar && !document.hidden) timer = setTimeout(checkPinState, 1000);
+      });
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      clearTimeout(timer);
+      checkPinState();
+    });
+    checkPinState();
+  })();
+</script>
+</body>
+</html>
