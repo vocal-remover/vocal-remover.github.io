@@ -236,7 +236,7 @@ pages:
       toolbar_illustration: The Vocal Remover icon at the right end of the browser toolbar.
       toolbar_instructions: Click the Vocal Remover icon in your toolbar.
       remove_title: Remove vocals
-      remove_instructions: Select Remove Vocals and click ON to hear the instrumental backing track.
+      remove_instructions: Click ON to hear the instrumental backing track or Remove Music to hear only vocals.
       remove_illustration: The Vocal Remover popup with Remove Vocals selected and the ON button highlighted.
       remove_vocals_label: Remove Vocals
       remove_music_label: Remove Music
