@@ -94,8 +94,17 @@
       gtag('js', new Date());
 
       gtag('config', 'G-L6KNPF9EEX');
+{% if page.extension_welcome %}
+      gtag('config', 'AW-16893753266');
+{% endif %}
     </script>
+{% if page.extension_welcome %}
+    {% include extension_welcome_pixel.html %}
+{% endif %}
 {% endif -%}
+{% if page.extension_welcome %}
+    <style>{% include extension_welcome.css %}</style>
+{% endif %}
     <style>
       .locale-switcher {
         position: relative;
@@ -330,7 +339,9 @@
         if (source) {
           document.querySelectorAll("a").forEach(function(link) {
             if (link.href.startsWith("https://chromewebstore.google.com/")) {
-              link.href += "?utm_source=" + encodeURIComponent(source);
+              var installUrl = new URL(link.href);
+              installUrl.searchParams.set("utm_source", source);
+              link.href = installUrl.href;
             } else if (link.href.startsWith("https://apps.apple.com/")) {
               link.href += "?ct=" + encodeURIComponent(source);
             }

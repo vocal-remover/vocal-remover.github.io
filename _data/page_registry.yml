@@ -43,3 +43,7 @@ pages:
       pt: /pt/blog/set-high-performance-gpu-for-chrome-edge-on-windows/
       tr: /tr/blog/set-high-performance-gpu-for-chrome-edge-on-windows/
       "zh-TW": /zh-TW/blog/set-high-performance-gpu-for-chrome-edge-on-windows/
+  - id: extension_welcome
+    sitemap: true
+    paths:
+      en: /vocal-remover-extension/welcome/

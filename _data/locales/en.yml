@@ -220,6 +220,28 @@ llms:
       title: Pick the High-Performance Graphics Chip for Chrome & Edge on Windows
       summary: Follow this guide when the browser extension stutters or struggles in real time on Windows, especially on laptops that default to the power-saving graphics chip.
 pages:
+  extension_welcome:
+    meta:
+      title: "Vocal Remover: Welcome!"
+      description: Install and pin Vocal Remover to remove vocals from songs as they play.
+    welcome:
+      title: Welcome to Vocal Remover!
+      install_title: Install Vocal Remover to remove vocals from songs as they play.
+      pin_instructions: Click the puzzle icon in the top-right corner, then pin the extension as shown below.
+      pin_screenshot_alt: The pin button next to Vocal Remover in the Extensions menu
+      after_pinning: After pinning, go to YouTube or another music website, click the extension icon, and turn on Vocal Remover!
+      play_title: Open YouTube
+      play_instructions: Play a song on YouTube or another music website.
+      toolbar_title: Open Vocal Remover
+      toolbar_illustration: The Vocal Remover icon at the right end of the browser toolbar.
+      toolbar_instructions: Click the Vocal Remover icon in your toolbar.
+      remove_title: Remove vocals
+      remove_instructions: Select Remove Vocals and click ON to hear the instrumental backing track.
+      remove_illustration: The Vocal Remover popup with Remove Vocals selected and the ON button highlighted.
+      remove_vocals_label: Remove Vocals
+      remove_music_label: Remove Music
+      off_label: 'Vocal Remover: Off'
+      on_button: 'ON'
   gpu_guide:
     meta:
       title: "Pick the High-Performance Graphics Chip for Chrome & Edge (Windows)"

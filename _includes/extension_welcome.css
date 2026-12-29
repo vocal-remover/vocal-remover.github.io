@@ -1,0 +1,223 @@
+.welcome-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  max-width: 28rem;
+  margin: 2rem auto 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+@media (min-width: 60rem) {
+  .welcome-guide {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 70rem;
+  }
+}
+
+.welcome-guide-card {
+  padding: 1rem;
+  border: 1px solid #dce5f1;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 6px 18px rgb(15 23 42 / 5%);
+}
+
+.welcome-guide-action {
+  display: block;
+  height: 100%;
+  border-color: #bfdbfe;
+}
+
+.welcome-guide-action:hover { border-color: #3b82f6; }
+.welcome-guide-action:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+
+.welcome-guide-title {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: #111827;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.welcome-guide-number {
+  display: grid;
+  flex: 0 0 2rem;
+  place-items: center;
+  height: 2rem;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #1e40af;
+  font-size: 1rem;
+}
+
+.welcome-guide-art {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  min-height: 13.5rem;
+  margin-top: 0.875rem;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  background:
+    radial-gradient(circle, rgb(59 130 246 / 20%) 1px, transparent 1px) 0 0 / 12px 12px,
+    linear-gradient(145deg, #e5efff, #f8fbff);
+}
+
+.welcome-guide-cursor {
+  position: absolute;
+  z-index: 1;
+  max-width: none;
+  pointer-events: none;
+}
+
+.welcome-guide-play { position: relative; }
+
+.welcome-guide-play::before,
+.welcome-guide-play::after {
+  content: "";
+  grid-area: 1 / 1;
+}
+
+.welcome-guide-play::before {
+  width: 7.5rem;
+  height: 5rem;
+  border-radius: 1.25rem;
+  background: #d5002c;
+}
+
+.welcome-guide-action:hover .welcome-guide-play::before { background: #b60025; }
+
+.welcome-guide-play::after {
+  width: 1.875rem;
+  height: 2.125rem;
+  margin-left: 0.1875rem;
+  background: #fff;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.welcome-guide-play .welcome-guide-cursor {
+  top: calc(50% + 0.875rem);
+  left: calc(50% + 1.625rem);
+}
+
+.welcome-guide-window {
+  width: min(100%, 22rem);
+  color: #111827;
+}
+
+.welcome-guide-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.375rem;
+  border: 1px solid #e1e3e1;
+  border-radius: 0.625rem;
+  background: #fff;
+}
+
+.welcome-guide-address {
+  flex: 1;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: #edf2f9;
+}
+
+.welcome-guide-toolbar-preview {
+  position: relative;
+  margin-bottom: 1.25rem;
+}
+
+.welcome-guide-toolbar-preview .welcome-guide-toolbar {
+  gap: 0.875rem;
+  padding: 0.625rem 0.75rem;
+  box-shadow: 0 7px 18px rgb(30 64 175 / 15%);
+}
+
+.welcome-guide-toolbar-preview .welcome-guide-cursor {
+  top: calc(50% + 0.375rem);
+  right: -0.75rem;
+}
+
+.welcome-guide-extension {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid #aeaeae;
+  border-radius: 50%;
+  background: #f2f2f2;
+}
+
+.welcome-guide-toolbar-preview .welcome-guide-extension {
+  border-color: #93c5fd;
+  box-shadow: 0 0 0 4px #dbeafe;
+}
+
+.welcome-guide-popup {
+  position: relative;
+  margin: -0.25rem 0.375rem 0 0.625rem;
+  padding: 0.625rem 0.375rem 0.75rem;
+  border: 1px solid #e1e3e1;
+  background: #f9fafb;
+  box-shadow: 0 2px 5px rgb(0 0 0 / 18%);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.welcome-guide-modes {
+  display: inline-flex;
+  margin-bottom: 0.375rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.375rem;
+  overflow: hidden;
+  background: #fff;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.welcome-guide-modes span { padding: 0.375rem; }
+.welcome-guide-mode-active { background: #1a56db; color: #fff; }
+
+.welcome-guide-on {
+  display: grid;
+  position: relative;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0.375rem auto 0;
+  border: 2px solid #1c64f2;
+  border-radius: 50%;
+  background: #fff;
+  color: #1c64f2;
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.welcome-guide-on .welcome-guide-cursor { top: 55%; left: 70%; }
+
+.welcome-guide-caption {
+  margin-top: 0.875rem;
+  color: #475569;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+html.dark .welcome-guide-card { border-color: #334155; background: #1a2435; }
+html.dark .welcome-guide-action { border-color: #496490; }
+html.dark .welcome-guide-action:hover { border-color: #93c5fd; }
+html.dark .welcome-guide-action:focus-visible { outline-color: #93c5fd; }
+html.dark .welcome-guide-title { color: #f9fafb; }
+html.dark .welcome-guide-number { background: #1e3a8a; color: #dbeafe; }
+html.dark .welcome-guide-caption { color: #cbd5e1; }
+
+html.dark .welcome-guide-art {
+  background:
+    radial-gradient(circle, rgb(147 197 253 / 23%) 1px, transparent 1px) 0 0 / 12px 12px,
+    linear-gradient(145deg, #243658, #192640);
+}

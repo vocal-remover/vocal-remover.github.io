@@ -1,48 +1,87 @@
 ---
-layout: null
+layout: base
+locale: en
+registry_id: extension_welcome
+meta_key: extension_welcome
+extension_welcome: true
 permalink: /vocal-remover-extension/welcome/
 ---
-<html>
-<head>
-  <title>Vocal Remover: Welcome!</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="canonical" href="{{ page.url | absolute_url }}" />
-  <link rel="icon" sizes="32x32" type="image/png" href="../../icons/32.png" />
-  <link rel="icon" sizes="16x16" type="image/png" href="../../icons/16.png" />
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.css" rel="stylesheet" />
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16893753266"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'AW-16893753266');
-  </script>
-  <script>
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '2368721863507160');
-    fbq('track', 'PageView');
-  </script>
-</head>
-<body class="bg-white dark:bg-gray-900">
-<section class="py-8 px-4 mx-auto max-w-screen-xl text-center lg:py-16 lg:px-12" aria-live="polite">
-  <div id="install-instructions">
-    <h1 class="mb-6 text-3xl text-gray-900 dark:text-white">Install Vocal Remover to remove vocals from songs as they play.</h1>
-    <a href="https://chromewebstore.google.com/detail/vocal-remover/bcbfalkgcdnejkdjacfpgcoanadljgoe?utm_source=vocal-remover-welcome" class="inline-block rounded-lg bg-blue-700 px-5 py-3 font-medium text-white hover:bg-blue-800 focus:ring-4 focus:ring-blue-300">Install from the Chrome Web Store</a>
+{%- assign locale_data = site.data.locales[page.locale] -%}
+{%- assign welcome = locale_data.pages[page.meta_key].welcome -%}
+{%- assign install_url = site.data.product_facts.vocal_remover.online.install_url | append: '?utm_source=vocal-remover-welcome' -%}
+{%- assign cursor_url = '/vocal-remover-extension/welcome/cursor.svg' | relative_url -%}
+<main class="py-8 px-4 mx-auto max-w-screen-xl text-center lg:py-12 lg:px-12" data-ui-review="extension-welcome">
+  <div aria-live="polite">
+    <div id="install-instructions" class="mx-auto" style="max-width: 48rem">
+      <h1 class="mb-6 text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white md:text-5xl">{{ welcome.install_title | escape }}</h1>
+      <div class="mx-auto" style="max-width: 24rem">
+        <a href="{{ install_url | escape }}" class="inline-flex items-center justify-center w-full px-8 py-8 text-3xl font-medium text-center text-white rounded-lg bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300">
+          <div>
+            <div>{{ locale_data.hero.online_cta_title | escape }}</div>
+            <div class="text-xl">{{ locale_data.hero.online_cta_subtitle | escape }}</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div id="installed-instructions" hidden>
+      <h1 class="mx-auto mb-6 text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white md:text-5xl" style="max-width: 48rem">{{ welcome.title | escape }}</h1>
+      <div id="pin-instructions" class="mx-auto" style="max-width: 48rem" hidden>
+        <p class="text-xl">{{ welcome.pin_instructions | escape }}</p>
+        <img src="{{ '/vocal-remover-extension/welcome/screenshot.png' | relative_url }}" width="1577" height="1072" class="mx-auto my-6 max-w-full h-auto rounded-lg" alt="{{ welcome.pin_screenshot_alt | escape }}" />
+        <p class="text-xl">{{ welcome.after_pinning | escape }}</p>
+      </div>
+      <div id="toolbar-instructions" hidden>
+        <ol class="welcome-guide" role="list" data-ui-review="extension-welcome-guide">
+          <li>
+            <a class="welcome-guide-card welcome-guide-action" href="https://www.youtube.com/" aria-labelledby="welcome-play-title" aria-describedby="welcome-play-caption">
+              <h2 id="welcome-play-title" class="welcome-guide-title"><span class="welcome-guide-number" aria-hidden="true">1</span>{{ welcome.play_title | escape }}</h2>
+              <div class="welcome-guide-art welcome-guide-play" aria-hidden="true">
+                <img class="welcome-guide-cursor" src="{{ cursor_url }}" width="44" height="44" alt="" />
+              </div>
+              <p id="welcome-play-caption" class="welcome-guide-caption">{{ welcome.play_instructions | escape }}</p>
+            </a>
+          </li>
+          <li class="welcome-guide-card">
+            <h2 class="welcome-guide-title"><span class="welcome-guide-number" aria-hidden="true">2</span>{{ welcome.toolbar_title | escape }}</h2>
+            <div class="welcome-guide-art" role="img" aria-label="{{ welcome.toolbar_illustration | escape }}">
+              <div class="welcome-guide-window welcome-guide-toolbar-preview" aria-hidden="true">
+                <div class="welcome-guide-toolbar">
+                  <span class="welcome-guide-address"></span>
+                  <span class="welcome-guide-extension"><img src="{{ '/icons/32.png' | relative_url }}" width="20" height="20" alt="" /></span>
+                </div>
+                <img class="welcome-guide-cursor" src="{{ cursor_url }}" width="44" height="44" alt="" />
+              </div>
+            </div>
+            <p class="welcome-guide-caption">{{ welcome.toolbar_instructions | escape }}</p>
+          </li>
+          <li class="welcome-guide-card">
+            <h2 class="welcome-guide-title"><span class="welcome-guide-number" aria-hidden="true">3</span>{{ welcome.remove_title | escape }}</h2>
+            <div class="welcome-guide-art" role="img" aria-label="{{ welcome.remove_illustration | escape }}">
+              <div class="welcome-guide-window" aria-hidden="true">
+                <div class="welcome-guide-toolbar">
+                  <span class="welcome-guide-address"></span>
+                  <span class="welcome-guide-extension"><img src="{{ '/icons/32.png' | relative_url }}" width="20" height="20" alt="" /></span>
+                </div>
+                <div class="welcome-guide-popup">
+                  <div class="welcome-guide-modes">
+                    <span class="welcome-guide-mode-active">{{ welcome.remove_vocals_label | escape }}</span>
+                    <span>{{ welcome.remove_music_label | escape }}</span>
+                  </div>
+                  <div>{{ welcome.off_label | escape }}</div>
+                  <span class="welcome-guide-on">{{ welcome.on_button | escape }}<img class="welcome-guide-cursor" src="{{ cursor_url }}" width="44" height="44" alt="" /></span>
+                </div>
+              </div>
+            </div>
+            <p class="welcome-guide-caption">{{ welcome.remove_instructions | escape }}</p>
+          </li>
+        </ol>
+      </div>
+    </div>
   </div>
-  <div id="pin-instructions" hidden>
-    <p class="text-3xl">Welcome to Vocal Remover! To begin using the extension, click the puzzle icon <span class="whitespace-nowrap">in the top-right corner,</span> and then pin the extension, as shown in the screenshot below:</p>
-    <img src="screenshot.png" class="mx-auto" alt="The pin button next to Vocal Remover in the Extensions menu" />
-    <p class="text-3xl">After pinning, go to YouTube or any other music website, click the extension icon, <span class="whitespace-nowrap">and turn the vocals off when needed!</span></p>
-  </div>
-  <p id="toolbar-instructions" class="text-3xl" hidden>Welcome to Vocal Remover! Go to YouTube or another music website, click the Vocal Remover icon in your toolbar, and turn the vocals off when needed!</p>
-</section>
+</main>
 <script>
   (() => {
     if (!window.__extensionsEEVocalRemoverMediaCapturerInjected) return;
-
-    document.getElementById('install-instructions').hidden = true;
-    fbq('track', 'CompleteRegistration');
 
     const pinInstructions = document.getElementById('pin-instructions');
     const toolbarInstructions = document.getElementById('toolbar-instructions');
@@ -52,14 +91,31 @@ permalink: /vocal-remover-extension/welcome/
       toolbarInstructions.hidden = !isOnToolbar;
     }
 
-    showPinState(false);
+    function assumePinnedFromBrowser() {
+      // Match the Pitch Changer welcome page when the extension cannot report its pin state.
+      const defaultPinningMilestone = 157;
+      const browser = navigator.userAgentData;
+      const agent = navigator.userAgent;
+      if (browser?.mobile || browser?.platform === 'Android' || /\b(?:Android|Mobile)\b/.test(agent)) return false;
+
+      const chromium = browser?.brands?.find(({ brand }) => brand === 'Chromium') ??
+        browser?.brands?.find(({ brand }) => brand === 'Google Chrome');
+      const version = chromium?.version ?? agent.match(/\b(?:HeadlessChrome|Chrome|Chromium)\/(\d+)/)?.[1];
+      return Number(version) >= defaultPinningMilestone;
+    }
+
+    const defaultPinState = assumePinnedFromBrowser();
+    showPinState(defaultPinState);
+    document.getElementById('install-instructions').hidden = true;
+    document.getElementById('installed-instructions').hidden = false;
+    window.fbq?.('track', 'CompleteRegistration');
 
     const runtime = window.chrome?.runtime;
     if (!runtime?.sendMessage) return;
 
     const extensionIds = [
       'bcbfalkgcdnejkdjacfpgcoanadljgoe',
-      'plboejjnjfcjcpfdbjgolojnbnbkjbhp',
+      'plboejjnjfcjcpfdbjgolojnbkjbhp',
     ];
 
     let timer;
@@ -78,7 +134,7 @@ permalink: /vocal-remover-extension/welcome/
         .map(({ value }) => value?.isOnToolbar)
         .filter((isOnToolbar) => typeof isOnToolbar === 'boolean');
 
-      showPinState(pinStates.length > 0 && pinStates.every(Boolean));
+      showPinState(pinStates.length > 0 ? pinStates.every(Boolean) : defaultPinState);
       if (pinStates.length > 0 && !document.hidden) timer = setTimeout(checkPinState, 1000);
     }
 
@@ -89,5 +145,3 @@ permalink: /vocal-remover-extension/welcome/
     checkPinState();
   })();
 </script>
-</body>
-</html>
