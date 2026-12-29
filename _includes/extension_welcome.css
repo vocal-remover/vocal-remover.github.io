@@ -221,3 +221,40 @@ html.dark .welcome-guide-art {
     radial-gradient(circle, rgb(147 197 253 / 23%) 1px, transparent 1px) 0 0 / 12px 12px,
     linear-gradient(145deg, #243658, #192640);
 }
+
+html.dark .welcome-guide-toolbar {
+  border-color: #454746;
+  background: #3c3c3c;
+}
+
+html.dark .welcome-guide-address { background: #282828; }
+
+html.dark .welcome-guide-extension {
+  border-color: #969696;
+  background: #6b6b6b;
+}
+
+html.dark .welcome-guide-toolbar-preview .welcome-guide-extension {
+  border-color: #838383;
+  background: #505050;
+  box-shadow: 0 0 0 4px #496490;
+}
+
+html.dark .welcome-guide-popup {
+  border-color: #454746;
+  background: #111827;
+  color: #fff;
+}
+
+html.dark .welcome-guide-modes {
+  border-color: #374151;
+  background: #1f2937;
+}
+
+html.dark .welcome-guide-mode-active { background: #1c64f2; }
+
+html.dark .welcome-guide-on {
+  border-color: #76a9fa;
+  background: transparent;
+  color: #76a9fa;
+}
