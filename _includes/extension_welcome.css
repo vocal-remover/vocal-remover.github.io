@@ -154,8 +154,7 @@
 }
 
 .welcome-guide-toolbar-preview .welcome-guide-extension {
-  border-color: #93c5fd;
-  box-shadow: 0 0 0 4px #dbeafe;
+  border-color: #bdbdbd;
 }
 
 .welcome-guide-popup {
@@ -237,7 +236,6 @@ html.dark .welcome-guide-extension {
 html.dark .welcome-guide-toolbar-preview .welcome-guide-extension {
   border-color: #838383;
   background: #505050;
-  box-shadow: 0 0 0 4px #496490;
 }
 
 html.dark .welcome-guide-popup {
